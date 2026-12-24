@@ -85,6 +85,8 @@
     <!-- Product Catalog -->
     <section id="catalog" class="px-4 py-10 mx-auto max-w-7xl md:px-6">
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {{-- Resolve once: a missing sale collection is not memoized and would re-query per product --}}
+            @php($saleCollection = $this->saleCollection)
             @forelse($this->products as $product)
                 <div class="overflow-hidden bg-white border-0 shadow-sm group rounded-3xl ring-1 ring-sky-100">
                     <!-- Product Image -->
@@ -104,7 +106,7 @@
                                 </div>
                             @endif
                         </a>
-                        @if ($this->saleCollection && $product->collections->contains($this->saleCollection))
+                        @if ($saleCollection && $product->collections->contains($saleCollection))
                             <div class="absolute left-3 top-3">
                                 <span class="px-3 py-1 text-xs font-medium rounded-full text-slate-900 bg-sky-100">sale</span>
                             </div>
@@ -124,8 +126,8 @@
 
                         <!-- Price -->
                         <div class="mt-3 text-lg font-bold">
-                            @if ($product->variants->first())
-                                {{ $product->variants->first()->basePrices->first()?->price->formatted() ?? '$0.00' }}
+                            @if ($product->displayVariant)
+                                {{ $product->displayVariant->basePrices->first()?->price->formatted() ?? '$0.00' }}
                             @endif
                         </div>
                     </div>

@@ -80,7 +80,8 @@ class Home extends Component
         $productsQuery = Product::with([
             'thumbnail',
             'defaultUrl',
-            'variants.basePrices.currency',
+            'displayVariant.basePrices.currency',
+            'displayVariant.basePrices.priceable',
             'collections'
         ])
         ->where('status', 'published');
@@ -139,12 +140,12 @@ class Home extends Component
         switch ($this->sort) {
             case 'price_asc':
                 $products = $products->sortBy(function ($product) {
-                    return $product->variants->first()?->basePrices->first()?->price->value ?? 0;
+                    return $product->displayVariant?->basePrices->first()?->price->value ?? 0;
                 })->values();
                 break;
             case 'price_desc':
                 $products = $products->sortByDesc(function ($product) {
-                    return $product->variants->first()?->basePrices->first()?->price->value ?? 0;
+                    return $product->displayVariant?->basePrices->first()?->price->value ?? 0;
                 })->values();
                 break;
             default:

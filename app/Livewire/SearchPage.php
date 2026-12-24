@@ -40,9 +40,17 @@ class SearchPage extends Component
         // Get results from search engine
         $results = $query->paginate(50);
 
-        // Eager load relationships required for visibility filtering to avoid N+1 queries
+        // Eager load relationships required for visibility filtering and the
+        // product cards to avoid N+1 queries
         $products = $results->getCollection();
-        $products->load(['channels', 'customerGroups']);
+        $products->load([
+            'channels',
+            'customerGroups',
+            'thumbnail',
+            'defaultUrl',
+            'displayVariant.prices.currency',
+            'displayVariant.prices.priceable',
+        ]);
 
         // Apply additional filtering for channel and customer group visibility
         // Note: Scout doesn't support complex relationship filtering in the query,

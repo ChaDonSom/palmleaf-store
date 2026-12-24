@@ -22,7 +22,7 @@ class ProductPrice extends Component
     public function __construct($product = null, $variant = null)
     {
         $this->price = Pricing::for(
-            $variant ?: $product->variants->first()
+            $variant ?: $product->displayVariant
         )->get()->matched;
     }
 
