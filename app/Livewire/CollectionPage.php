@@ -23,7 +23,9 @@ class CollectionPage extends Component
             (new CollectionModel)->getMorphClass(),
             [
                 'element.thumbnail',
-                'element.products.variants.basePrices',
+                'element.products.thumbnail',
+                'element.products.displayVariant.prices.currency',
+                'element.products.displayVariant.prices.priceable',
                 'element.products.defaultUrl',
                 'element.products.channels',
                 'element.products.customerGroups',
