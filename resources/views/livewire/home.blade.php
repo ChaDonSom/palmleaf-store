@@ -22,7 +22,7 @@
                 <div class="inline-flex items-center gap-2 px-3 py-1 mx-auto mb-3 text-xs bg-white border rounded-full text-slate-900">
                     <x-icons.sparkles />
                     {{-- TODO: Replace with actual featured collection or new arrivals functionality --}}
-                    New fall collection just dropped
+                    Cozy favorites for winter
                 </div>
                 <h1 class="text-4xl font-black tracking-tight md:text-5xl">
                     Clothing that carries <span class="underline decoration-emerald-300 decoration-4 underline-offset-4">good news</span>
